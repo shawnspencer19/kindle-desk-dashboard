@@ -1,0 +1,504 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1448px;
+  height: 1072px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Segoe UI", "Liberation Sans", "Noto Sans", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 1448px;
+  height: 1072px;
+  padding: 32px 38px 32px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* Masthead */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 14px;
+  border-bottom: 3px solid #000000;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.masthead-date {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.masthead-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #222222;
+  font-variant-numeric: tabular-nums;
+}
+
+.stale-pill {
+  border: 2px solid #000000;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Main 2-column grid */
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 515px 1fr;
+  gap: 32px;
+}
+
+.col-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 32px;
+  border-right: 2px solid #000000;
+}
+
+.col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Section labels */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #000000;
+  margin-bottom: 14px;
+}
+
+.section-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.section-sub {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #333333;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Weather hero */
+.weather-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 18px;
+}
+
+.temp-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.temp-main {
+  font-size: 108px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.temp-deg {
+  font-size: 56px;
+  font-weight: 700;
+  vertical-align: top;
+  margin-left: 2px;
+}
+
+.condition-title {
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.condition-stats {
+  margin-top: 6px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #222222;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-icon svg {
+  width: 118px;
+  height: 118px;
+  display: block;
+}
+
+/* AQI + Sun strip */
+.aqi-sun-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  margin-bottom: 26px;
+}
+
+.aqi-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-solid {
+  background: #000000;
+  color: #ffffff;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill-outline {
+  border: 2px solid #000000;
+  color: #000000;
+  padding: 2px 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.aqi-desc {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sun-times {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+}
+
+/* Hourly strip */
+.hourly-block {
+  margin-bottom: 12px;
+}
+
+.hourly-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+
+.hour-card {
+  border: 1.5px solid #000000;
+  padding: 14px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hour-time {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hour-icon svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.hour-temp {
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hour-rain {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3-day outlook */
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daily-row {
+  display: grid;
+  grid-template-columns: 112px 34px 44px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #bdbdbd;
+}
+
+.daily-row:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.daily-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.daily-icon svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.daily-temp {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.daily-temp.max {
+  text-align: left;
+  font-weight: 800;
+}
+
+.range-track {
+  position: relative;
+  height: 11px;
+  border: 1.5px solid #000000;
+  background: #ffffff;
+}
+
+.range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #000000;
+}
+
+/* Right column: Schedule */
+.schedule-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 26px 72px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 10px 12px 12px;
+  border-bottom: 1px solid #c6c6c6;
+  border-left: 5px solid transparent;
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+}
+
+.schedule-item.is-next {
+  border-left: 5px solid #000000;
+  background: #efefef;
+}
+
+.schedule-item.is-done {
+  color: #555555;
+}
+
+.schedule-item.is-done .task-title {
+  text-decoration: line-through;
+}
+
+.chk {
+  width: 20px;
+  height: 20px;
+  border: 2.2px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.chk.done {
+  background: #000000;
+  color: #ffffff;
+}
+
+.task-time {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 16.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-body {
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-note {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Queue strip */
+.queue-panel {
+  margin-top: 16px;
+}
+
+.queue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.queue-card {
+  border: 1.5px solid #000000;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.queue-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Flashcard / Quote bottom panel */
+.study-card {
+  margin-top: 16px;
+  border: 2.5px solid #000000;
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.study-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.study-counter {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-question {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.study-divider {
+  border-top: 1.5px solid #000000;
+}
+
+.study-answer {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.44;
+  color: #111111;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.quote-text {
+  font-family: Georgia, "Liberation Serif", "Noto Serif", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.quote-author {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #222222;
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+!output/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
+kindle/extensions/desk-dashboard/bin/curl
+kindle/extensions/desk-dashboard/bin/cacert.pem
+kindle/jailbreak-staging/

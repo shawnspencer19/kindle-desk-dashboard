@@ -1,0 +1,27 @@
+{
+  "device": {
+    "name": "Kindle Paperwhite 7th Gen (PW3)",
+    "native_width": 1072,
+    "native_height": 1448,
+    "orientation": "landscape",
+    "canvas_width": 1448,
+    "canvas_height": 1072,
+    "rotate_deg": 90,
+    "grayscale_levels": 16
+  },
+  "location": {
+    "city": "Hyderabad",
+    "country": "IN",
+    "latitude": 17.3850,
+    "longitude": 78.4867,
+    "timezone": "Asia/Kolkata"
+  },
+  "schedule": {
+    "refresh_minutes": 30,
+    "quiet_start_hour": 23,
+    "quiet_end_hour": 6
+  },
+  "flashcard": {
+    "rotation_hours": 1
+  }
+}

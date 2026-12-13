@@ -1,0 +1,100 @@
+{
+  "plan_date": "2026-12-14",
+  "synced_at": "2026-12-14T00:54:39+05:30",
+  "source": "personal_os.db",
+  "schedule_blocks": [
+    {
+      "hour_slot": "00:00",
+      "title": "90s Recall + Link Vault / Bio-CI scan",
+      "category": "learning",
+      "status": "planned",
+      "notes": "3 SM-2 cards + 10m curated reading"
+    },
+    {
+      "hour_slot": "01:00",
+      "title": "Intentional Unwind (movie / game / book)",
+      "category": "unwind",
+      "status": "planned",
+      "notes": "Guilt-free downtime"
+    },
+    {
+      "hour_slot": "02:00",
+      "title": "Sleep (night-owl cutoff)",
+      "category": "sleep",
+      "status": "planned",
+      "notes": "Laptop closed by 2:00 AM"
+    },
+    {
+      "hour_slot": "09:00",
+      "title": "Wake up, sunlight & hydration",
+      "category": "health",
+      "status": "planned",
+      "notes": "No doomscrolling first 20 min"
+    },
+    {
+      "hour_slot": "10:00",
+      "title": "Core workday block (morning)",
+      "category": "focus",
+      "status": "planned",
+      "notes": "High-leverage tasks first"
+    },
+    {
+      "hour_slot": "13:00",
+      "title": "Lunch + 15m screen break",
+      "category": "health",
+      "status": "planned",
+      "notes": "Step away from desk"
+    },
+    {
+      "hour_slot": "14:00",
+      "title": "Core workday block (afternoon)",
+      "category": "focus",
+      "status": "planned",
+      "notes": "Meetings, reviews, wrap-up"
+    },
+    {
+      "hour_slot": "19:00",
+      "title": "Walk / Workout (30-45m)",
+      "category": "health",
+      "status": "planned",
+      "notes": "Reset energy after work"
+    },
+    {
+      "hour_slot": "20:00",
+      "title": "Dinner & family / personal time",
+      "category": "personal",
+      "status": "planned",
+      "notes": "Unplugged meal"
+    },
+    {
+      "hour_slot": "22:00",
+      "title": "2027 Career Sprint (DDT / Sci-ML / HPC)",
+      "category": "career",
+      "status": "planned",
+      "notes": "90m deep work on one 2027 milestone"
+    },
+    {
+      "hour_slot": "23:00",
+      "title": "2027 Career Sprint (continued)",
+      "category": "career",
+      "status": "planned",
+      "notes": "Finish commit or notes before midnight"
+    }
+  ],
+  "backlog_items": [
+    {
+      "kind": "video",
+      "title": "ShelfBox Watch Compass — 15m Deep Dive",
+      "status": "queued",
+      "time_bucket": "15m",
+      "notes": "Use Start_ShelfBox.bat anti-clickbait mode"
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications (selected chapters)",
+      "status": "queued",
+      "time_bucket": "30m",
+      "notes": "Supports Cloud/HPC & Distributed Systems interviews"
+    }
+  ]
+}

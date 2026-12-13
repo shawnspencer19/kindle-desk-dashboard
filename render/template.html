@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kindle Desk Dashboard</title>
+  <style>{{ styles_css | safe }}</style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="masthead-date">{{ date_banner }}</div>
+      <div class="masthead-meta">
+        {% if weather.stale %}<span class="stale-pill">OFFLINE CACHE</span>{% endif %}
+        <span>{{ city_upper }} &middot; UPDATED {{ updated_time }} IST</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- LEFT COLUMN: WEATHER & AQI -->
+      <div class="col-left">
+        <div>
+          <div class="section-head">
+            <span class="section-label">Weather &amp; Air Quality</span>
+            <span class="section-sub">{{ location_coords }}</span>
+          </div>
+
+          <div class="weather-hero">
+            <div class="temp-block">
+              <div class="temp-main">{{ weather.current.temp }}<span class="temp-deg">&deg;</span></div>
+              <div class="condition-title">{{ weather.current.condition }}</div>
+              <div class="condition-stats">
+                Feels {{ weather.current.feels_like }}&deg; &middot; Hum {{ weather.current.humidity }}% &middot; Wind {{ weather.current.wind_kmh }} km/h
+              </div>
+            </div>
+            <div class="hero-icon">{{ icon_svg(weather.current.icon) | safe }}</div>
+          </div>
+
+          <div class="aqi-sun-row">
+            <div class="aqi-group">
+              <span class="pill-solid">AQI {{ weather.current.aqi if weather.current.aqi is not none else "--" }}</span>
+              <span class="aqi-desc">
+                {{ weather.current.aqi_label }}{% if weather.current.pm25 is not none %} &middot; PM2.5 {{ weather.current.pm25 }}{% endif %}
+              </span>
+            </div>
+            <div class="sun-times">&uarr; {{ weather.current.sunrise }} &nbsp;&darr; {{ weather.current.sunset }}</div>
+          </div>
+
+          {% if weather.hourly_strip %}
+          <div class="hourly-block">
+            <div class="section-head">
+              <span class="section-label">Next 10 Hours</span>
+              <span class="section-sub">Temp / Rain %</span>
+            </div>
+            <div class="hourly-grid">
+              {% for h in weather.hourly_strip %}
+              <div class="hour-card">
+                <div class="hour-time">{{ h.time_label }}</div>
+                <div class="hour-icon">{{ icon_svg(h.icon) | safe }}</div>
+                <div class="hour-temp">{{ h.temp }}&deg;</div>
+                <div class="hour-rain">{{ h.rain_pct }}%</div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if weather.daily_outlook %}
+        <div>
+          <div class="section-head">
+            <span class="section-label">3-Day Outlook</span>
+            <span class="section-sub">Min / Max &deg;C</span>
+          </div>
+          <div class="daily-list">
+            {% for d in weather.daily_outlook %}
+            <div class="daily-row">
+              <div class="daily-name">{{ d.day_label }}</div>
+              <div class="daily-icon">{{ icon_svg(d.icon) | safe }}</div>
+              <div class="daily-temp">{{ d.min_temp }}&deg;</div>
+              <div class="range-track">
+                <div class="range-fill" style="left: {{ d.bar_left_pct }}%; width: {{ d.bar_width_pct }}%;"></div>
+              </div>
+              <div class="daily-temp max">{{ d.max_temp }}&deg;</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT COLUMN: SCHEDULE, QUEUE & FLASHCARD -->
+      <div class="col-right">
+        <div class="schedule-panel">
+          <div class="section-head">
+            <span class="section-label">Today&rsquo;s Schedule</span>
+            <span class="section-sub">{{ schedule_summary }}</span>
+          </div>
+          <div class="schedule-list">
+            {% for item in schedule_items %}
+            <div class="schedule-item {% if item.is_done %}is-done{% elif item.is_next %}is-next{% endif %}">
+              <div class="chk {% if item.is_done %}done{% endif %}">{% if item.is_done %}&#10003;{% endif %}</div>
+              <div class="task-time">{{ item.hour_slot }}</div>
+              <div class="task-body">
+                <div class="task-title">{{ item.title }}</div>
+                {% if item.notes %}<div class="task-note">{{ item.notes }}</div>{% endif %}
+              </div>
+              {% if item.is_next %}
+                <span class="pill-solid">NEXT</span>
+              {% elif item.category %}
+                <span class="pill-outline">{{ item.category }}</span>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+
+          {% if backlog_items %}
+          <div class="queue-panel">
+            <div class="section-head">
+              <span class="section-label">Up Next in Queue</span>
+              <span class="section-sub">Personal Backlog</span>
+            </div>
+            <div class="queue-grid">
+              {% for b in backlog_items %}
+              <div class="queue-card">
+                <div class="queue-title">{{ b.title }}</div>
+                {% if b.time_bucket %}<span class="pill-outline">{{ b.time_bucket }}</span>{% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if study_card.mode == "flashcard" %}
+        <div class="study-card">
+          <div class="study-header">
+            <span class="pill-solid">FLASHCARD &middot; {{ study_card.deck }}</span>
+            <span class="study-counter">{{ study_card.index_label }}</span>
+          </div>
+          <div class="study-question">{{ study_card.question }}</div>
+          <div class="study-divider"></div>
+          <div class="study-answer">{{ study_card.answer }}</div>
+        </div>
+        {% else %}
+        <div class="study-card">
+          <div class="study-header">
+            <span class="pill-solid">DAILY PRINCIPLE</span>
+            <span class="study-counter">FOCUS</span>
+          </div>
+          <div class="quote-text">&ldquo;{{ study_card.quote }}&rdquo;</div>
+          <div class="quote-author">&mdash; {{ study_card.author }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

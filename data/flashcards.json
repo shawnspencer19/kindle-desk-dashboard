@@ -1,0 +1,192 @@
+{
+  "synced_at": "2026-12-14T00:54:39+05:30",
+  "source": "personal_os.db",
+  "flashcards": [
+    {
+      "id": 1,
+      "deck": "Sci-ML",
+      "question": "Why is random 80/20 splitting invalid for molecular property QSAR models, and what should you use instead?",
+      "answer": "Consecutive analogs from the same chemical series leak across train/test, inflating R2/AUC. Use Bemis-Murcko scaffold splitting (or temporal/cluster splits) with nested cross-validation.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 2,
+      "deck": "Sci-ML",
+      "question": "In BoTorch multi-objective Bayesian Optimization, what does qLogNEHVI optimize?",
+      "answer": "q-batch Log Noisy Expected Hypervolume Improvement — selects the next batch of q candidates that maximizes expected expansion of the Pareto front under observation noise (e.g., potency + solubility + low toxicity).",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 3,
+      "deck": "Sci-ML",
+      "question": "What is an activity cliff in Matched Molecular Pair Analysis (MMPA), and why do tree/GNN models struggle with it?",
+      "answer": "A pair of structurally similar molecules (small single-site transformation) with a large potency jump (>10x-100x). Smoothness assumptions in standard embeddings/kernels under-predict sharp discontinuities.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 4,
+      "deck": "Sci-ML",
+      "question": "How does conformal prediction add calibrated uncertainty to a LightGBM or Chemprop model?",
+      "answer": "Uses a held-out calibration set's nonconformity scores (e.g., |y - y_hat|) to output prediction intervals guaranteed to cover the true label at rate >= (1 - alpha) under exchangeability.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 5,
+      "deck": "Sci-ML",
+      "question": "In RDKit, how do Morgan fingerprints (ECFP4) differ from MACCS keys?",
+      "answer": "ECFP4 (radius=2) hashes circular atom neighborhoods into a fixed bit vector (e.g., 2048 bits) capturing local substructure; MACCS is a fixed 166-bit structural dictionary of predefined chemical patterns.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 6,
+      "deck": "Sci-ML",
+      "question": "Why use ESM-2 embeddings for antibody/protein developability ML?",
+      "answer": "Pretrained protein language model representations capture evolutionary, structural, and biophysical context directly from sequence, boosting low-data property prediction without needing solved crystal structures for every clone.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 7,
+      "deck": "Cloud-HPC",
+      "question": "How do you diagnose a multi-node GPU Slurm job that stalls during MPI communication?",
+      "answer": "Check squeue/sacct state, nvidia-smi GPU util & PCIe/NVLink topology (hwloc/lstopo), NCCL/OpenMPI env vars (NCCL_DEBUG=INFO, UCX/IB interface binding), and shared filesystem I/O bottlenecks.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 8,
+      "deck": "Cloud-HPC",
+      "question": "What is the core tradeoff of AWS EC2 Spot instances for FEP+/MD workloads, and how do you make them production-safe?",
+      "answer": "Up to 70-90% cheaper GPU compute, but 2-minute interruption notices. Make them safe via frequent checkpointing to S3/EFS, automated job requeueing in Slurm/AWS Batch, and diversified instance-family pools.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 9,
+      "deck": "Cloud-HPC",
+      "question": "In Docker, why should you use multi-stage builds and pinned base image digests for scientific containers?",
+      "answer": "Multi-stage builds strip build toolchains (gcc/nvcc headers) to shrink image size & attack surface; pinned SHA256 digests guarantee reproducible scientific runs across dev, CI, and HPC Singularity/Apptainer.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 10,
+      "deck": "Cloud-HPC",
+      "question": "What is Terraform state (`terraform.tfstate`) and why must teams store it remotely with locking?",
+      "answer": "It maps Terraform config resources to real cloud IDs. Remote state (e.g., S3 + DynamoDB lock or GCS) prevents concurrent applies from corrupting shared VPC/GPU cluster infrastructure.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 11,
+      "deck": "Cloud-HPC",
+      "question": "Difference between Kubernetes DaemonSet, Deployment, and Job for ML/HPC workloads?",
+      "answer": "Deployment runs stateless replicated services; DaemonSet runs one pod per node (e.g., NVIDIA GPU device plugin, node exporter); Job runs finite batch computations to completion.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 12,
+      "deck": "Cloud-HPC",
+      "question": "Why do HPC clusters prefer Apptainer/Singularity over root Docker daemons?",
+      "answer": "No root-privileged daemon required; runs containers as the submitting user's UID/GID, preserving Slurm accounting, POSIX filesystem permissions, and clean MPI/GPU passthrough.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 13,
+      "deck": "GCP-GenAI",
+      "question": "What are the 4 main layers of Google Cloud's GenAI stack?",
+      "answer": "1) AI Infrastructure (TPUs/GPUs), 2) Vertex AI Platform (Model Garden, tuning, eval, MLOps), 3) Pre-built AI Agents / Gemini Enterprise, 4) Foundation Models (Gemini, Imagen, Veo, open models).",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 14,
+      "deck": "GCP-GenAI",
+      "question": "When should an enterprise choose Grounding / RAG over Fine-Tuning (SFT) on Vertex AI?",
+      "answer": "Use RAG/Grounding for fast-changing factual knowledge, citations, and access-controlled enterprise docs. Use Fine-Tuning to teach a specific output format, domain tone, or specialized task behavior.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 15,
+      "deck": "GCP-GenAI",
+      "question": "What is the difference between Model Garden and Vertex AI Agent Builder?",
+      "answer": "Model Garden is the catalog to discover, deploy, and tune 1st-party, partner, and open models; Agent Builder is the managed platform to build grounded search and conversational/workflow agents quickly.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 16,
+      "deck": "GCP-GenAI",
+      "question": "How does Google Cloud protect customer data used with Vertex AI foundation models?",
+      "answer": "Enterprise prompts, context, and fine-tuned weights are isolated to your GCP project, encrypted at rest/in transit (CMEK supported), and never used to train Google's shared foundation models.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 17,
+      "deck": "Interview",
+      "question": "How do you frame your Microcrispr 20-GPU rescue for a Novartis / Amgen AI Infra interview?",
+      "answer": "Lead with business impact (protected Rs 6.81 Cr renewal) -> root-cause forensics (hwloc/OpenMPI/Slurm topology & GPU affinity mismatch) -> systematic verification & customer-facing resolution.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 18,
+      "deck": "Interview",
+      "question": "How do you answer 'Why IC Architect track instead of People Management?' cleanly?",
+      "answer": "My highest leverage is solving complex cross-stack technical bottlenecks (HPC/GPU infra + scientific workflows + AI diagnostics) and raising technical standards across teams rather than administrative ticket policing.",
+      "next_review_date": "2026-12-13",
+      "reps": 0
+    },
+    {
+      "id": 19,
+      "deck": "Sci-ML",
+      "question": "What is the key contribution and relevance of \"HF Model: nvidia/NV-KERMT-70M-v2-1\" (HuggingFace)?",
+      "answer": "Source: HuggingFace (model). Link: https://huggingface.co/nvidia/NV-KERMT-70M-v2-1. Summarize its main method, benchmark, and how it applies to 2027 DDT/AI workflows.",
+      "next_review_date": "2026-12-14",
+      "reps": 0
+    }
+  ],
+  "quotes": [
+    {
+      "quote": "Simplicity is prerequisite for reliability.",
+      "author": "Edsger W. Dijkstra"
+    },
+    {
+      "quote": "Amateurs sit and wait for inspiration, the rest of us just get up and go to work.",
+      "author": "Stephen King"
+    },
+    {
+      "quote": "Make it work, make it right, make it fast.",
+      "author": "Kent Beck"
+    },
+    {
+      "quote": "Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.",
+      "author": "Antoine de Saint-Exupery"
+    },
+    {
+      "quote": "You do not rise to the level of your goals. You fall to the level of your systems.",
+      "author": "James Clear"
+    },
+    {
+      "quote": "Premature optimization is the root of all evil.",
+      "author": "Donald Knuth"
+    },
+    {
+      "quote": "What gets measured gets managed — provided you measure what matters.",
+      "author": "Peter Drucker"
+    },
+    {
+      "quote": "Slow is smooth, smooth is fast.",
+      "author": "Navy SEAL Maxim"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "name": "Desk Dashboard",
+      "priority": 1,
+      "items": [
+        {
+          "name": "Fetch Once (Test Mode)",
+          "priority": 1,
+          "action": "bin/dash.sh",
+          "params": "--once",
+          "exitmenu": false,
+          "status": false
+        },
+        {
+          "name": "Start Dashboard Loop",
+          "priority": 2,
+          "action": "bin/dash.sh",
+          "params": "--loop",
+          "exitmenu": true,
+          "status": false
+        },
+        {
+          "name": "Stop & Restore Kindle UI",
+          "priority": 3,
+          "action": "bin/stop.sh",
+          "params": "",
+          "exitmenu": false,
+          "status": false
+        }
+      ]
+    }
+  ]
+}
