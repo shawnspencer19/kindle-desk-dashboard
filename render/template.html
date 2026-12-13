@@ -8,15 +8,28 @@
 <body>
   <main class="page">
     <header class="masthead">
-      <div class="masthead-date">{{ date_banner }}</div>
+      <div class="masthead-left">
+        <span class="day-badge">{{ weekday_short }}</span>
+        <span class="masthead-date">{{ date_banner }}</span>
+      </div>
       <div class="masthead-meta">
         {% if weather.stale %}<span class="stale-pill">OFFLINE CACHE</span>{% endif %}
         <span>{{ city_upper }} &middot; UPDATED {{ updated_time }} IST</span>
       </div>
     </header>
 
+    <div class="day-ruler">
+      <span class="ruler-label">{{ day_progress.start_label }}</span>
+      <div class="ruler-track">
+        <div class="ruler-fill" style="width: {{ day_progress.pct }}%;"></div>
+        <div class="ruler-tick" style="left: {{ day_progress.pct }}%;"></div>
+      </div>
+      <span class="ruler-label">{{ day_progress.end_label }}</span>
+      <span class="ruler-pct">DAY {{ day_progress.pct }}%</span>
+    </div>
+
     <section class="grid">
-      <!-- LEFT COLUMN: WEATHER & AQI -->
+      <!-- LEFT COLUMN: WEATHER, PULSE & OUTLOOK -->
       <div class="col-left">
         <div>
           <div class="section-head">
@@ -44,26 +57,60 @@
             </div>
             <div class="sun-times">&uarr; {{ weather.current.sunrise }} &nbsp;&darr; {{ weather.current.sunset }}</div>
           </div>
+        </div>
 
-          {% if weather.hourly_strip %}
-          <div class="hourly-block">
-            <div class="section-head">
-              <span class="section-label">Next 10 Hours</span>
-              <span class="section-sub">Temp / Rain %</span>
+        {% if weather.hourly_strip %}
+        <div>
+          <div class="section-head">
+            <span class="section-label">Next 10 Hours</span>
+            <span class="section-sub">Temp / Rain %</span>
+          </div>
+          <div class="hourly-grid">
+            {% for h in weather.hourly_strip %}
+            <div class="hour-card">
+              <div class="hour-time">{{ h.time_label }}</div>
+              <div class="hour-icon">{{ icon_svg(h.icon) | safe }}</div>
+              <div class="hour-temp">{{ h.temp }}&deg;</div>
+              <div class="hour-rain">{{ h.rain_pct }}%</div>
             </div>
-            <div class="hourly-grid">
-              {% for h in weather.hourly_strip %}
-              <div class="hour-card">
-                <div class="hour-time">{{ h.time_label }}</div>
-                <div class="hour-icon">{{ icon_svg(h.icon) | safe }}</div>
-                <div class="hour-temp">{{ h.temp }}&deg;</div>
-                <div class="hour-rain">{{ h.rain_pct }}%</div>
-              </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if pulse_mode == "github" %}
+        <div class="pulse-block">
+          <div class="section-head">
+            <span class="section-label">GitHub &middot; {{ github_username }}</span>
+            <span class="section-sub">{{ github_data.total_year }} THIS YEAR</span>
+          </div>
+          <div class="gh-grid">
+            {% for col in github_data.columns %}
+            <div class="gh-col">
+              {% for lvl in col %}
+              <span class="gh-cell lvl-{{ lvl }}"></span>
               {% endfor %}
             </div>
+            {% endfor %}
           </div>
-          {% endif %}
         </div>
+        {% else %}
+        <div class="pulse-block">
+          <div class="section-head">
+            <span class="section-label">{{ year_progress.year }} In Weeks</span>
+            <span class="section-sub">WK {{ year_progress.current_week }}/52 &middot; {{ year_progress.days_left }}D LEFT</span>
+          </div>
+          <div class="year-grid">
+            {% for row in year_progress.rows %}
+            <div class="year-row">
+              {% for wk in row %}
+              <span class="wk-cell wk-{{ wk.state }}" title="Week {{ wk.week }}"></span>
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
 
         {% if weather.daily_outlook %}
         <div>

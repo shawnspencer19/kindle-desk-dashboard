@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -14,9 +14,11 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 try:
+    from render.fetch_github import fetch_github_contributions
     from render.fetch_weather import fetch_weather
     from render.icons import get_icon_svg
 except ImportError:
+    from fetch_github import fetch_github_contributions  # type: ignore[no-redef]
     from fetch_weather import fetch_weather  # type: ignore[no-redef]
     from icons import get_icon_svg  # type: ignore[no-redef]
 
@@ -28,10 +30,58 @@ def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def compute_year_progress(now_local: datetime) -> dict[str, Any]:
+    """Compute 52-week year progress grid (2 rows x 26) and days remaining."""
+    year = now_local.year
+    day_of_year = now_local.timetuple().tm_yday
+    end_of_year = date(year, 12, 31)
+    total_days = end_of_year.timetuple().tm_yday
+    days_left = max(0, total_days - day_of_year)
+
+    # Map day_of_year cleanly into 1..52 weeks
+    current_week = min(52, max(1, (day_of_year - 1) // 7 + 1))
+    weeks_list: list[dict[str, Any]] = []
+    for w in range(1, 53):
+        if w < current_week:
+            state = "done"
+        elif w == current_week:
+            state = "current"
+        else:
+            state = "future"
+        weeks_list.append({"week": w, "state": state})
+
+    pct = int(round((day_of_year / total_days) * 100))
+    return {
+        "year": year,
+        "current_week": current_week,
+        "days_left": days_left,
+        "year_pct": pct,
+        "rows": [weeks_list[:26], weeks_list[26:]],
+    }
+
+
+def compute_day_progress(
+    now_local: datetime,
+    start_hour: int = 7,
+    end_hour: int = 23,
+) -> dict[str, Any]:
+    """Compute waking-day progress percentage clamped cleanly to [0, 100]."""
+    start_mins = start_hour * 60
+    end_mins = max(start_mins + 60, end_hour * 60)
+    cur_mins = now_local.hour * 60 + now_local.minute
+    raw_pct = ((cur_mins - start_mins) / (end_mins - start_mins)) * 100.0
+    pct = max(0, min(100, int(round(raw_pct))))
+    return {
+        "start_label": f"{start_hour:02d}:00",
+        "end_label": f"{end_hour:02d}:00",
+        "pct": pct,
+    }
+
+
 def select_schedule_window(
     blocks: list[dict[str, Any]],
     current_hhmm: str,
-    max_rows: int = 6,
+    max_rows: int = 7,
 ) -> tuple[list[dict[str, Any]], str]:
     """Select up to `max_rows` schedule blocks centered around the current time."""
     if not blocks:
@@ -64,7 +114,6 @@ def select_schedule_window(
             }
         )
 
-    # If all remaining slots are earlier than current_hhmm, highlight the last undone one.
     if not next_assigned:
         for idx, item in enumerate(normalized):
             if not item["is_done"]:
@@ -77,7 +126,6 @@ def select_schedule_window(
     if total <= max_rows:
         window = normalized
     else:
-        # Keep 1 completed/previous block above the active/next block for context.
         start = max(0, min(first_active_idx - 1, total - max_rows))
         window = normalized[start : start + max_rows]
 
@@ -130,7 +178,7 @@ def quantize_to_eink_grayscale(
     """Convert raw Chromium screenshot into crisp 8-bit grayscale and rotated Kindle PNG."""
     with Image.open(src_png) as img:
         gray = img.convert("L")
-        if grayscale_levels >= 2 and grayscale_levels < 256:
+        if 2 <= grayscale_levels < 256:
             step = 255.0 / (grayscale_levels - 1)
             lut = [min(255, int(round(round(v / step) * step))) for v in range(256)]
             gray = gray.point(lut, mode="L")
@@ -170,6 +218,9 @@ def render_dashboard(
     cfg = load_json(config_path)
     device = cfg["device"]
     loc = cfg["location"]
+    day_win = cfg.get("day_window", {})
+    gh_cfg = cfg.get("github", {})
+
     tz = timezone(timedelta(hours=5, minutes=30))
     now = datetime.now(tz)
     if override_hour is not None:
@@ -179,6 +230,27 @@ def render_dashboard(
     weather = fetch_weather(loc, cache_path=output_dir / "weather_cache.json", offline=offline)
     tasks_data = load_json(data_dir / "tasks.json")
     flashcards_data = load_json(data_dir / "flashcards.json")
+
+    gh_username = str(gh_cfg.get("username", "")).strip()
+    gh_mode = str(gh_cfg.get("widget_mode", "auto")).lower()
+    github_data = fetch_github_contributions(
+        gh_username,
+        cache_path=output_dir / "github_cache.json",
+        offline=offline,
+        weeks=18,
+    )
+    use_github = (
+        gh_mode == "github" and bool(github_data.get("columns"))
+    ) or (
+        gh_mode == "auto" and github_data.get("total_year", 0) > 0 and bool(github_data.get("columns"))
+    )
+
+    year_progress = compute_year_progress(now)
+    day_progress = compute_day_progress(
+        now,
+        start_hour=int(day_win.get("start_hour", 7)),
+        end_hour=int(day_win.get("end_hour", 23)),
+    )
 
     schedule_items, schedule_summary = select_schedule_window(
         tasks_data.get("schedule_blocks", []),
@@ -201,12 +273,18 @@ def render_dashboard(
     template = env.get_template("template.html")
     html = template.render(
         styles_css=styles_css,
-        date_banner=now.strftime("%A, %d %b %Y").upper(),
+        weekday_short=now.strftime("%a").upper(),
+        date_banner=now.strftime("%d %B %Y").upper(),
         city_upper=str(loc["city"]).upper(),
         updated_time=now.strftime("%H:%M"),
         location_coords=f"{loc['latitude']:.2f}N, {loc['longitude']:.2f}E",
         weather=weather,
         icon_svg=get_icon_svg,
+        day_progress=day_progress,
+        pulse_mode="github" if use_github else "year_progress",
+        year_progress=year_progress,
+        github_data=github_data,
+        github_username=gh_username.upper(),
         schedule_items=schedule_items,
         schedule_summary=schedule_summary,
         backlog_items=backlog_items,
@@ -244,12 +322,12 @@ def render_dashboard(
         "generated_at": now.isoformat(timespec="seconds"),
         "sha256": sha256,
         "stale_weather": bool(weather.get("stale", False)),
+        "pulse_mode": "github" if use_github else "year_progress",
         "kindle_size": [int(device.get("native_width", 1072)), int(device.get("native_height", 1448))],
         "landscape_size": [canvas_w, canvas_h],
     }
     (output_dir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
-    # Simple static preview index for GitHub Pages
     (output_dir / "index.html").write_text(
         f"""<!DOCTYPE html>
 <html lang="en">

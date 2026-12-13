@@ -9,8 +9,15 @@ from pathlib import Path
 
 from PIL import Image
 
+from render.fetch_github import parse_github_contributions
 from render.fetch_weather import build_weather_payload, classify_us_aqi, map_wmo
-from render.generate_dashboard import render_dashboard, select_schedule_window, select_study_card
+from render.generate_dashboard import (
+    compute_day_progress,
+    compute_year_progress,
+    render_dashboard,
+    select_schedule_window,
+    select_study_card,
+)
 from scripts.fetch_kindle_binaries import verify_armv7_elf
 from scripts.sync_personal_os import export_personal_os
 
@@ -178,3 +185,27 @@ def test_armv7_elf_header_validator():
     invalid_x64 = b"\x7fELF\x02\x01\x01" + b"\x00" * 11 + b"\x3e\x00" + b"\x00" * 10
     assert verify_armv7_elf(valid_arm32) is True
     assert verify_armv7_elf(invalid_x64) is False
+
+
+def test_year_and_day_progress_and_github_parser():
+    now = datetime(2026, 12, 14, 15, 0, tzinfo=IST)
+    yp = compute_year_progress(now)
+    assert yp["year"] == 2026
+    assert 1 <= yp["current_week"] <= 52
+    assert yp["days_left"] == 17
+    assert len(yp["rows"]) == 2
+    assert len(yp["rows"][0]) == 26 and len(yp["rows"][1]) == 26
+
+    dp_mid = compute_day_progress(now, start_hour=7, end_hour=23)
+    assert dp_mid["pct"] == 50
+    assert compute_day_progress(datetime(2026, 12, 14, 4, 0, tzinfo=IST), 7, 23)["pct"] == 0
+    assert compute_day_progress(datetime(2026, 12, 14, 23, 45, tzinfo=IST), 7, 23)["pct"] == 100
+
+    html = "<div>42 contributions in the last year</div>" + "".join(
+        f'<td data-date="2026-01-{i+1:02d}" data-level="{i % 5}"></td>' for i in range(14)
+    )
+    gh = parse_github_contributions(html, weeks=2)
+    assert gh["total_year"] == 42
+    assert gh["weeks"] == 2
+    assert len(gh["columns"][0]) == 7
+

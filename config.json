@@ -21,6 +21,14 @@
     "quiet_start_hour": 23,
     "quiet_end_hour": 6
   },
+  "day_window": {
+    "start_hour": 7,
+    "end_hour": 23
+  },
+  "github": {
+    "username": "shawnspencer19",
+    "widget_mode": "auto"
+  },
   "flashcard": {
     "rotation_hours": 1
   }

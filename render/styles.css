@@ -18,7 +18,7 @@ body {
 .page {
   width: 1448px;
   height: 1072px;
-  padding: 32px 38px 32px;
+  padding: 28px 38px 28px;
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -28,15 +28,29 @@ body {
 .masthead {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  padding-bottom: 14px;
+  align-items: center;
+  padding-bottom: 12px;
   border-bottom: 3px solid #000000;
-  margin-bottom: 24px;
   flex-shrink: 0;
 }
 
+.masthead-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.day-badge {
+  background: #000000;
+  color: #ffffff;
+  padding: 4px 11px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
 .masthead-date {
-  font-size: 30px;
+  font-size: 29px;
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -47,7 +61,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -62,12 +76,59 @@ body {
   font-weight: 800;
 }
 
+/* Waking-day progress ruler */
+.day-ruler {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 14px;
+  flex-shrink: 0;
+}
+
+.ruler-label {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #333333;
+  font-variant-numeric: tabular-nums;
+}
+
+.ruler-track {
+  position: relative;
+  flex: 1;
+  height: 7px;
+  border: 1.5px solid #000000;
+  background: #ffffff;
+}
+
+.ruler-fill {
+  height: 100%;
+  background: #000000;
+}
+
+.ruler-tick {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 12px;
+  background: #000000;
+  transform: translateX(-1px);
+}
+
+.ruler-pct {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Main 2-column grid */
 .grid {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 515px 1fr;
+  grid-template-columns: 518px 1fr;
   gap: 32px;
 }
 
@@ -77,6 +138,7 @@ body {
   justify-content: space-between;
   padding-right: 32px;
   border-right: 2px solid #000000;
+  min-height: 0;
 }
 
 .col-right {
@@ -92,9 +154,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
   border-bottom: 2px solid #000000;
-  margin-bottom: 14px;
+  margin-bottom: 11px;
 }
 
 .section-label {
@@ -106,7 +168,7 @@ body {
 }
 
 .section-sub {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -119,7 +181,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 0 18px;
+  padding: 4px 0 12px;
 }
 
 .temp-block {
@@ -128,7 +190,7 @@ body {
 }
 
 .temp-main {
-  font-size: 108px;
+  font-size: 100px;
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.04em;
@@ -136,30 +198,30 @@ body {
 }
 
 .temp-deg {
-  font-size: 56px;
+  font-size: 52px;
   font-weight: 700;
   vertical-align: top;
   margin-left: 2px;
 }
 
 .condition-title {
-  margin-top: 10px;
-  font-size: 26px;
+  margin-top: 8px;
+  font-size: 25px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .condition-stats {
-  margin-top: 6px;
-  font-size: 16.5px;
+  margin-top: 4px;
+  font-size: 16px;
   font-weight: 600;
   color: #222222;
   font-variant-numeric: tabular-nums;
 }
 
 .hero-icon svg {
-  width: 118px;
-  height: 118px;
+  width: 110px;
+  height: 110px;
   display: block;
 }
 
@@ -168,10 +230,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 0;
+  padding: 12px 0;
   border-top: 2px solid #000000;
   border-bottom: 2px solid #000000;
-  margin-bottom: 26px;
 }
 
 .aqi-group {
@@ -205,99 +266,160 @@ body {
 }
 
 .aqi-desc {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .sun-times {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #111111;
 }
 
 /* Hourly strip */
-.hourly-block {
-  margin-bottom: 12px;
-}
-
 .hourly-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 9px;
+  gap: 8px;
 }
 
 .hour-card {
   border: 1.5px solid #000000;
-  padding: 14px 6px;
+  padding: 11px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .hour-time {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .hour-icon svg {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   display: block;
 }
 
 .hour-temp {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .hour-rain {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #333333;
   font-variant-numeric: tabular-nums;
 }
 
-/* 3-day outlook */
-.daily-list {
+/* Year in Weeks / GitHub Activity pulse block */
+.year-grid {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+.year-row {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  gap: 4px;
+}
+
+.wk-cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  display: block;
+  border: 1.5px solid #000000;
+}
+
+.wk-done {
+  background: #000000;
+}
+
+.wk-future {
+  background: #ffffff;
+}
+
+.wk-current {
+  background: #ffffff;
+  border-width: 2px;
+  position: relative;
+}
+
+.wk-current::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #000000;
+}
+
+.gh-grid {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 4px;
+}
+
+.gh-col {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.gh-cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border: 1px solid #222222;
+  display: block;
+}
+
+.gh-cell.lvl-0 { background: #ffffff; border-color: #bbbbbb; }
+.gh-cell.lvl-1 { background: #d4d4d4; }
+.gh-cell.lvl-2 { background: #8c8c8c; }
+.gh-cell.lvl-3 { background: #444444; }
+.gh-cell.lvl-4 { background: #000000; }
+
+/* 3-day outlook */
+.daily-list {
+  display: flex;
+  flex-direction: column;
+}
+
 .daily-row {
   display: grid;
-  grid-template-columns: 112px 34px 44px 1fr 44px;
+  grid-template-columns: 112px 32px 44px 1fr 44px;
   align-items: center;
   gap: 10px;
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid #bdbdbd;
 }
 
 .daily-row:last-child {
   border-bottom: none;
-  padding-bottom: 4px;
+  padding-bottom: 2px;
 }
 
 .daily-name {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
   letter-spacing: 0.03em;
 }
 
 .daily-icon svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 
 .daily-temp {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -310,7 +432,7 @@ body {
 
 .range-track {
   position: relative;
-  height: 11px;
+  height: 10px;
   border: 1.5px solid #000000;
   background: #ffffff;
 }
@@ -335,10 +457,10 @@ body {
 
 .schedule-item {
   display: grid;
-  grid-template-columns: 26px 72px 1fr auto;
+  grid-template-columns: 26px 70px 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: 12px 10px 12px 12px;
+  padding: 10.5px 10px 10.5px 12px;
   border-bottom: 1px solid #c6c6c6;
   border-left: 5px solid transparent;
 }
@@ -379,7 +501,7 @@ body {
 
 .task-time {
   font-family: Consolas, "DejaVu Sans Mono", monospace;
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -389,7 +511,7 @@ body {
 }
 
 .task-title {
-  font-size: 19.5px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
@@ -398,7 +520,7 @@ body {
 }
 
 .task-note {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: #333333;
   white-space: nowrap;
@@ -409,7 +531,7 @@ body {
 
 /* Queue strip */
 .queue-panel {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .queue-grid {
@@ -420,7 +542,7 @@ body {
 
 .queue-card {
   border: 1.5px solid #000000;
-  padding: 11px 14px;
+  padding: 10px 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -429,7 +551,7 @@ body {
 }
 
 .queue-title {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.3;
   display: -webkit-box;
@@ -440,12 +562,12 @@ body {
 
 /* Flashcard / Quote bottom panel */
 .study-card {
-  margin-top: 16px;
+  margin-top: 14px;
   border: 2.5px solid #000000;
-  padding: 18px 22px 20px;
+  padding: 16px 20px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   background: #ffffff;
 }
 
@@ -457,15 +579,15 @@ body {
 
 .study-counter {
   font-family: Consolas, "DejaVu Sans Mono", monospace;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .study-question {
-  font-size: 21px;
+  font-size: 20.5px;
   font-weight: 800;
-  line-height: 1.32;
+  line-height: 1.3;
   letter-spacing: -0.01em;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -478,9 +600,9 @@ body {
 }
 
 .study-answer {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 500;
-  line-height: 1.44;
+  line-height: 1.42;
   color: #111111;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -490,13 +612,13 @@ body {
 
 .quote-text {
   font-family: Georgia, "Liberation Serif", "Noto Serif", serif;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .quote-author {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
