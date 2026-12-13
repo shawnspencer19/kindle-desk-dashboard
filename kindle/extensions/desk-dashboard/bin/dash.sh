@@ -34,10 +34,30 @@ log() {
   fi
 }
 
+stage_exec() {
+  SRC="$1"
+  DST="$2"
+  if [ -n "$SRC" ] && [ -x "$SRC" ]; then
+    echo "$SRC"
+    return 0
+  fi
+  if [ -n "$SRC" ] && [ -f "$SRC" ]; then
+    if [ ! -x "$DST" ] || [ "$SRC" -nt "$DST" ]; then
+      cp "$SRC" "$DST" && chmod +x "$DST"
+    fi
+    if [ -x "$DST" ]; then
+      echo "$DST"
+      return 0
+    fi
+  fi
+  return 1
+}
+
 find_curl() {
   for cand in "$EXT_DIR/bin/curl" "/mnt/us/koreader/curl" "/usr/bin/curl" "$(command -v curl 2>/dev/null)"; do
-    if [ -n "$cand" ] && [ -x "$cand" ]; then
-      echo "$cand"
+    RES="$(stage_exec "$cand" "/tmp/dash_curl")"
+    if [ -n "$RES" ]; then
+      echo "$RES"
       return 0
     fi
   done
@@ -47,10 +67,12 @@ find_curl() {
 find_fbink() {
   for cand in "$(command -v fbink 2>/dev/null)" \
               "$EXT_DIR/bin/fbink" \
+              "/mnt/us/extensions/MRInstaller/bin/KHF/fbink" \
               "/mnt/us/extensions/MRInstaller/bin/PW2/fbink" \
               "/mnt/us/koreader/fbink"; do
-    if [ -n "$cand" ] && [ -x "$cand" ]; then
-      echo "$cand"
+    RES="$(stage_exec "$cand" "/tmp/dash_fbink")"
+    if [ -n "$RES" ]; then
+      echo "$RES"
       return 0
     fi
   done
